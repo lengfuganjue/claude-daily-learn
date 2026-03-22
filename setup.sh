@@ -1,5 +1,5 @@
 #!/bin/bash
-# setup.sh — 一键安装 Claude Code 每日学习系统
+# setup.sh — 一键安装 Claude Code 每日学习系统 (macOS/Linux)
 set -e
 
 echo "🚀 安装 Claude Code 每日学习系统..."
@@ -17,11 +17,11 @@ mkdir -p "$COMMANDS_DIR" "$SCRIPTS_DIR" "$LEARNINGS_DIR"
 cp "$SCRIPT_DIR/daily-learn.md" "$COMMANDS_DIR/daily-learn.md"
 echo "✅ slash command: $COMMANDS_DIR/daily-learn.md"
 
-# 3. 安装脚本
-cp "$SCRIPT_DIR/save-learning.sh" "$SCRIPTS_DIR/save-learning.sh"
-cp "$SCRIPT_DIR/review-learning.sh" "$SCRIPTS_DIR/review-learning.sh"
-chmod +x "$SCRIPTS_DIR/save-learning.sh" "$SCRIPTS_DIR/review-learning.sh"
-echo "✅ 脚本: $SCRIPTS_DIR/save-learning.sh, review-learning.sh"
+# 3. 安装 Python 脚本
+cp "$SCRIPT_DIR/save_learning.py" "$SCRIPTS_DIR/save_learning.py"
+cp "$SCRIPT_DIR/review_learning.py" "$SCRIPTS_DIR/review_learning.py"
+chmod +x "$SCRIPTS_DIR/save_learning.py" "$SCRIPTS_DIR/review_learning.py"
+echo "✅ 脚本: $SCRIPTS_DIR/save_learning.py, review_learning.py"
 
 # 4. 安装配置文件（不覆盖已有配置）
 if [ ! -f "$CONFIG_FILE" ]; then
@@ -31,7 +31,22 @@ else
   echo "⏭️  配置已存在，跳过: $CONFIG_FILE"
 fi
 
-# 5. 提示用户配置 CLAUDE.md 和 scheduled task
+# 5. 检查 Python
+PYTHON=""
+for cmd in python3 python; do
+  if command -v "$cmd" &>/dev/null && "$cmd" --version 2>&1 | grep -q "Python 3"; then
+    PYTHON="$cmd"
+    break
+  fi
+done
+
+if [ -n "$PYTHON" ]; then
+  echo "✅ Python: $($PYTHON --version)"
+else
+  echo "⚠️  未检测到 Python 3，请先安装: https://python.org"
+fi
+
+# 6. 完成
 echo ""
 echo "════════════════════════════════════════"
 echo "🎉 安装完成！"

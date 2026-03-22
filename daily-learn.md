@@ -54,11 +54,13 @@ A: 可以用 CQRS + 事件溯源，读写分离...
 
 ### 第 4 步：写入文件
 
-对每个知识点，调用 `~/.claude/scripts/save-learning.sh` 写入：
+对每个知识点，调用 Python 脚本写入：
 
 ```bash
-~/.claude/scripts/save-learning.sh "<知识点ID>" "<标题>" "<标签,逗号分隔>" "<难度1-5>" "<问题内容>" "<答案内容>"
+python3 ~/.claude/scripts/save_learning.py "<知识点ID>" "<标题>" "<标签,逗号分隔>" "<难度1-5>" "<问题内容>" "<答案内容>"
 ```
+
+Windows 上使用 `python` 代替 `python3`。
 
 参数说明：
 - 知识点ID：kebab-case，如 `tcp-three-way-handshake`

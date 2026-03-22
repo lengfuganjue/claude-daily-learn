@@ -2,6 +2,8 @@
 
 将 Claude Code 对话中的知识点自动提炼为问答卡片，通过间隔重复实现长期记忆。
 
+跨平台支持：macOS / Linux / Windows。
+
 ## 为什么需要这个？
 
 用 AI 编程时最常见的学习失败模式：**问题解决了，但你什么也没学到。**
@@ -12,12 +14,27 @@
 2. **巩固** — 间隔重复定时复习（1→3→7→14→30 天）
 3. **连接** — 重复问同类问题时自动提醒
 
+## 前置要求
+
+- [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
+- Python 3.6+
+
 ## 安装
+
+**macOS / Linux：**
 
 ```bash
 git clone https://github.com/lengfuganjue/claude-daily-learn.git
 cd claude-daily-learn
 ./setup.sh
+```
+
+**Windows (PowerShell)：**
+
+```powershell
+git clone https://github.com/lengfuganjue/claude-daily-learn.git
+cd claude-daily-learn
+.\setup.ps1
 ```
 
 ## 使用
@@ -58,8 +75,8 @@ Claude 会：
 ~/.claude/
 ├── commands/daily-learn.md          # /daily-learn 命令
 ├── scripts/
-│   ├── save-learning.sh             # 写入知识卡片
-│   └── review-learning.sh           # 更新复习状态
+│   ├── save_learning.py             # 写入知识卡片（Python 跨平台）
+│   └── review_learning.py           # 更新复习状态（Python 跨平台）
 └── learnings/
     ├── index.md                     # 知识点索引
     └── cards/                       # 问答卡片
